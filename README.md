@@ -9,11 +9,11 @@
 [![NPM Package](https://img.shields.io/badge/NPM-@ritualdev--lab/fineprint-red?logo=npm)](https://github.com/RitualDev-Lab/FinePrintAI/releases)
 [![Sponsor on Dodo Payments](https://img.shields.io/badge/Sponsor-Dodo%20Payments-8b5cf6?style=flat-square&logo=shield&logoColor=white)](https://checkout.dodopayments.com/buy/pdt_0NpjONGugY5QkrFDUaPva)
 [![License](https://img.shields.io/badge/License-Proprietary%20/%20Community-orange)](./LICENSE)
-[![Zero VPS Cost](https://img.shields.io/badge/Cloud_Cost-$0.00/mo-success)](https://ritualdev.in/fineprint)
+[![Zero VPS Cost](https://img.shields.io/badge/Cloud_Cost-$0.00/mo-success)](https://ritualdev.in/fineprint/)
 
-**FinePrint AI** is an **air-gapped-by-default** in-memory legal contract auditor and redline synthesizer. By default, every scan executes **100% locally with zero outbound network requests** using an **in-memory PDF AST parser** and **60+ deterministic legal risk rules**. Optional **Google Gemini 1.5 Flash cloud inference** is strictly disabled unless you explicitly pass `--allow-cloud-egress` (or `FINEPRINT_ALLOW_CLOUD_EGRESS=1`) alongside `GEMINI_API_KEY`.
+**FinePrint AI** is an **air-gapped-by-default** in-memory legal contract auditor and redline synthesizer. By default, every scan executes **100% locally with zero outbound network requests** using an **in-memory PDF AST parser** and **60+ deterministic legal risk rules**. Optional **Google Gemini cloud inference** is strictly disabled unless you explicitly pass `--allow-cloud-egress` (or `FINEPRINT_ALLOW_CLOUD_EGRESS=1`) alongside `GEMINI_API_KEY`.
 
-[Download Release](https://github.com/RitualDev-Lab/FinePrintAI/releases/latest) • [CLI Quickstart](#-cli-quickstart) • [Python SDK](#-python-sdk-quickstart) • [Architecture](#-architecture) • [Risk Categories](#-60-legal-risk-categories) • [Enterprise Features](#-enterprise-features) • [Examples](./examples)
+[Download Release](https://github.com/RitualDev-Lab/FinePrintAI/releases/latest) • [CLI Quickstart](#-1-cli-quickstart) • [Python SDK](#2-python-sdk-quickstart-pip-install-fineprint-defense--github-releases--core) • [Architecture](#-architecture) • [Risk Categories](#-60-legal-risk-categories) • [Live Playground](https://ritualdev.in/fineprint/) • [Examples](./examples)
 
 </div>
 
@@ -160,12 +160,20 @@ console.log(`Flagged ${audit.redlines.length} high-risk provisions.`);
 
 ## 📊 Performance Benchmarks
 
-* **Analysis Latency**: < 1.2 seconds on 40-page commercial PDF agreements.
-* **Privacy**: **100% in-memory processing**; zero persistent document storage.
+* **Analysis Latency**: < 1.2 seconds on 40-page commercial agreements.
+* **Privacy**: **100% in-memory processing** by default; zero persistent document storage or cloud egress unless `--allow-cloud-egress` is passed explicitly.
 * **Infrastructure Cost**: **$0.00 / month** ($0 VPS, $0 server maintenance).
-* **Test Verification**: **50 / 50 passing tests** across Node.js, AST parsers, and Python 3.8+.
 
 ---
+
+## ❓ Frequently Asked Questions
+
+- **Does FinePrint AI upload my confidential contracts or NDAs to the cloud?**
+  No. By default, FinePrint AI runs completely offline in memory using deterministic legal heuristics. External LLM calls are blocked unless you explicitly opt in via `--allow-cloud-egress` / `FINEPRINT_ALLOW_CLOUD_EGRESS=1`.
+- **What are the official package identifiers?**
+  npm / Node.js CLI & SDK: `@ritualdev-lab/fineprint` · Python SDK: `fineprint-defense`.
+- **Where can I test FinePrint AI without installing anything?**
+  Try the client-side browser scanner at [ritualdev.in/fineprint/](https://ritualdev.in/fineprint/).
 
 ---
 

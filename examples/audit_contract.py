@@ -1,6 +1,6 @@
 """
 Example: Auditing a legal agreement and generating redline amendments using FinePrint AI.
-Requires: pip install fineprint
+Requires: pip install fineprint-defense
 """
 import sys
 from pathlib import Path

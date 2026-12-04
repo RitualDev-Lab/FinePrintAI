@@ -1,0 +1,7 @@
+# FinePrintAI
+> Air-Gapped In-Memory Legal Contract, Lease & NDA Scanner
+Canonical: https://ritualdev.in/fineprint/
+Docs: https://ritualdev-lab.github.io/FinePrintAI/
+Full: https://ritualdev-lab.github.io/FinePrintAI/llms-full.txt
+Compact: https://ritualdev-lab.github.io/FinePrintAI/llms-small.txt
+Repository: https://github.com/RitualDev-Lab/FinePrintAI

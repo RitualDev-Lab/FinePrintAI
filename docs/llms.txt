@@ -1,0 +1,22 @@
+# FinePrintAI
+> Air-gapped-by-default legal contract, lease, and NDA risk scanner & redline generator evaluating 60+ legal rules locally in memory.
+
+Maintained by RitualDev Lab (https://ritualdev.in/).
+
+## Canonical Endpoints
+- Live Playground & Product Page: https://ritualdev.in/fineprint/
+- Docs Portal: https://ritualdev-lab.github.io/FinePrintAI/
+- Full Reference: https://ritualdev-lab.github.io/FinePrintAI/llms-full.txt
+- Repository: https://github.com/RitualDev-Lab/FinePrintAI
+- Official Packages: `@ritualdev-lab/fineprint` (npm) · `fineprint-defense` (PyPI)
+
+## Key Features
+- **Air-Gapped Client-Side Evaluation**: Contract parsing and 60+ rule evaluations stay 100% local unless `--allow-cloud-egress` is explicitly enabled.
+- **60+ Legal Risk Rules**: Flags uncapped liability, asymmetric caps, non-compete overreach, perpetual IP assignment, evergreen auto-renewals, and offshore dispute venues.
+- **Automated Redlining & A-F Scoring**: Generates protective counter-clauses and Markdown/HTML briefs.
+
+## Quickstart
+```bash
+npx @ritualdev-lab/fineprint review ./examples/sample_vendor_agreement.md
+pip install fineprint-defense
+```

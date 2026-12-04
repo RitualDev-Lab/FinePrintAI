@@ -1,0 +1,11 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "FinePrint AI",
+  "name_for_model": "fineprint_ai",
+  "description_for_human": "Air-gapped-by-default contract, lease, and NDA risk scanner evaluating 60+ legal risk rules in memory.",
+  "description_for_model": "Audit contracts and NDAs locally against 60+ legal risk signatures with A-F grading and redline suggestions.",
+  "auth": { "type": "none" },
+  "logo_url": "https://ritualdev.in/og-image.png",
+  "contact_email": "security@ritualdev.in",
+  "legal_info_url": "https://ritualdev.in/terms/"
+}

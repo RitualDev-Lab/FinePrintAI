@@ -1,0 +1,17 @@
+# FinePrintAI — Complete Technical Reference & AI Agent Guide
+Canonical Product Page: https://ritualdev.in/fineprint/
+Docs Mirror: https://ritualdev-lab.github.io/FinePrintAI/
+Repository: https://github.com/RitualDev-Lab/FinePrintAI
+Packages: `@ritualdev-lab/fineprint` (npm CLI/SDK) · `fineprint-defense` (PyPI)
+
+## Covered Risk Categories (60+ Deterministic Rules)
+1. **Indemnification**: Uncapped indemnities and gross negligence carve-outs.
+2. **Liability Caps**: Asymmetric vendor vs customer caps and consequential damages waivers.
+3. **IP Assignment**: Overbroad background IP / moral rights assignment.
+4. **Termination & Evergreen Auto-Renewal**: >60-day hidden renewal notice traps.
+5. **Non-Compete & Non-Solicitation**: Overbroad duration or geography.
+6. **Governing Law & Arbitration**: Unfavorable offshore venue and unilateral fee shifting.
+
+## Privacy & Cloud Egress Model
+- Runs completely offline in memory by default (`$0` server cost, zero data retention).
+- Optional Gemini enhancement requires explicit `--allow-cloud-egress` (or `FINEPRINT_ALLOW_CLOUD_EGRESS=1`) and `GEMINI_API_KEY`.

@@ -40,7 +40,7 @@ runs:
         INPUT_OUT_REDLINE: ${{ inputs.output_redline }}
       run: |
         echo "📜 Executing FinePrint AI Legal Contract Risk Gate..."
-        pip install --quiet fineprint || npm install -g --silent @ritualdev/fineprint
+        pip install --quiet fineprint-defense || npm install -g --silent @ritualdev-lab/fineprint
 
         python -c "
         import os, sys

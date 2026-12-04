@@ -14,5 +14,5 @@
 - **Redline Synthesizer**: Generates attorney-grade redline amendment clauses instantly for flagged risk items.
 
 ## Commands
-- Run CLI: `npx @ritualdev/fineprint-ai scan ./contract.pdf`
-- Live In-Browser Playground: https://ritualdev.in/fineprint
+- Run CLI: `npx @ritualdev-lab/fineprint scan ./contract.pdf`
+- Live In-Browser Playground: https://ritualdev.in/fineprint/

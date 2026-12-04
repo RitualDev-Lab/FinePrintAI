@@ -1,0 +1,5 @@
+# FinePrintAI (Compact)
+> Air-gapped-by-default Contract, Lease & NDA Risk Scanner (`@ritualdev-lab/fineprint` · `fineprint-defense`).
+Canonical: https://ritualdev.in/fineprint/ | Docs: https://ritualdev-lab.github.io/FinePrintAI/
+Evaluates 60+ legal risk rules in memory (<1.2s, $0 cloud cost). Opt-in cloud AI via `--allow-cloud-egress`.
+Full Reference: https://ritualdev-lab.github.io/FinePrintAI/llms-full.txt
