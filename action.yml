@@ -40,10 +40,17 @@ runs:
         INPUT_OUT_REDLINE: ${{ inputs.output_redline }}
       run: |
         echo "📜 Executing FinePrint AI Legal Contract Risk Gate..."
-        pip install --quiet fineprint-defense || npm install -g --silent @ritualdev-lab/fineprint
+        PYTHON_BIN="$(command -v python3 || command -v python)"
+        if [ -z "$PYTHON_BIN" ]; then
+          echo "::error::Python 3 is required to run FinePrint AI Legal Risk Scanner."
+          exit 1
+        fi
 
-        python -c "
-        import os, sys
+        "$PYTHON_BIN" -c "import fineprint" 2>/dev/null || "$PYTHON_BIN" -m pip install --quiet fineprint-defense
+
+        "$PYTHON_BIN" - <<'EOF'
+        import os
+        import sys
         from fineprint import ContractScanner
 
         doc_path = os.environ.get('INPUT_CONTRACT', 'contract.md')
@@ -61,20 +68,24 @@ runs:
 
         print(f'::notice::FinePrint AI Contract Risk Grade: {grade} | Flagged Issues: {len(violations)}')
 
-        with open(os.environ['GITHUB_OUTPUT'], 'a') as gh_out:
-            gh_out.write(f'grade={grade}\n')
-            gh_out.write(f'violations_count={len(violations)}\n')
+        gh_output_path = os.environ.get('GITHUB_OUTPUT')
+        if gh_output_path:
+            with open(gh_output_path, 'a', encoding='utf-8') as gh_out:
+                gh_out.write(f'grade={grade}\n')
+                gh_out.write(f'violations_count={len(violations)}\n')
 
-        # Save redlines
         out_redline = os.environ.get('INPUT_OUT_REDLINE', 'redline.md')
+        out_dir = os.path.dirname(out_redline)
+        if out_dir:
+            os.makedirs(out_dir, exist_ok=True)
         with open(out_redline, 'w', encoding='utf-8') as f:
             f.write(f'# FinePrint AI Redline Report\n\n**Overall Grade**: {grade}\n\n')
             for v in violations:
-                f.write(f'### [{v.get(\"category\")}] - Severity: {v.get(\"severity\")}\n')
-                f.write(f'- **Issue**: {v.get(\"explanation\")}\n')
-                f.write(f'- **Proposed Redline**: {v.get(\"recommended_clause\")}\n\n')
+                f.write(f"### [{v.get('category')}] - Severity: {v.get('severity')}\n")
+                f.write(f"- **Issue**: {v.get('explanation')}\n")
+                f.write(f"- **Proposed Redline**: {v.get('recommended_clause')}\n\n")
 
         if grade == 'F' and os.environ.get('INPUT_FAIL_GRADE_F', 'true').lower() == 'true':
             print('::error::Contract scored Grade F (Unacceptable). Execution blocked!')
             sys.exit(1)
-        "
+        EOF

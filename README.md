@@ -48,7 +48,7 @@ flowchart TD
         ASTParser["In-Memory PDF AST & Layout Parser\n(Preserves Clause Hierarchy & Section Numbers)"]
         ClauseChunker["Semantic Legal Clause Segmenter"]
         RuleEngine["60+ Heuristic Risk Signatures Engine\n(Indemnities, Liability Caps, IP, Jurisdictions)"]
-        AIScorer["Gemini 1.5 Flash Legal Reasoning & Redline Generator"]
+        AIScorer["Gemini 2.5 Flash Legal Reasoning & Redline Generator"]
         GradeCalc["Deterministic Risk Grade Calculator (A through F)"]
     end
 
@@ -139,13 +139,16 @@ npm install @ritualdev-lab/fineprint
 ```
 
 ```typescript
-import { ContractAnalyzer } from '@ritualdev-lab/fineprint';
+import { parseContractDocument, auditContractDocument } from '@ritualdev-lab/fineprint';
+import { readFileSync } from 'node:fs';
 
-const analyzer = new ContractAnalyzer();
-const audit = await analyzer.auditFile('./vendor-agreement.pdf');
+const contract = parseContractDocument(readFileSync('./vendor-agreement.pdf'), {
+  filename: 'vendor-agreement.pdf'
+});
+const audit = await auditContractDocument(contract);
 
-console.log(`Risk Score: ${audit.overallScore}/100 (Grade: ${audit.grade})`);
-console.log(`Flagged ${audit.redlines.length} high-risk provisions.`);
+console.log(`Risk Score: ${audit.compositeRiskScore}/100 (Grade: ${audit.grade})`);
+console.log(`Flagged ${audit.allRisks.length} high-risk provisions.`);
 ```
 
 ---
