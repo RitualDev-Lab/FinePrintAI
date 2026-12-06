@@ -1,4 +1,4 @@
-﻿<div align="center">
+<div align="center">
 
 # 📜 FinePrint AI
 ### In-Memory Contract, Lease & NDA Scanner & Redline Generator
@@ -13,7 +13,9 @@
 
 **FinePrint AI** is an **air-gapped-by-default** in-memory legal contract auditor and redline synthesizer. By default, every scan executes **100% locally with zero outbound network requests** using an **in-memory PDF AST parser** and **60+ deterministic legal risk rules**. Optional **Google Gemini cloud inference** is strictly disabled unless you explicitly pass `--allow-cloud-egress` (or `FINEPRINT_ALLOW_CLOUD_EGRESS=1`) alongside `GEMINI_API_KEY`.
 
-[Download Release](https://github.com/RitualDev-Lab/FinePrintAI/releases/latest) • [CLI Quickstart](#-1-cli-quickstart) • [Python SDK](#2-python-sdk-quickstart-pip-install-fineprint-defense--github-releases--core) • [Architecture](#-architecture) • [Risk Categories](#-60-legal-risk-categories) • [Live Playground](https://ritualdev.in/fineprint/) • [Examples](./examples)
+> **Repository Scope**: This repository provides the public **Node.js CLI** ([`bin/fineprint.js`](./bin/fineprint.js)), **TypeScript & Python examples** ([`examples/audit-contract.ts`](./examples/audit-contract.ts), [`examples/audit_contract.py`](./examples/audit_contract.py)), and reusable **GitHub Action** ([`action.yml`](./action.yml)). The private enterprise edition with 180+ corporate playbook rules and e-signature webhooks is maintained separately in [`FinePrintAI-Core`](#-enterprise-commercial-edition--fineprintai-core).
+
+[Run Demo CLI](#-1-cli-quickstart) • [TypeScript SDK](#3-nodejs--typescript-sdk) • [Python SDK](#2-python-sdk-quickstart-pip-install-fineprint-defense--github-releases--core) • [Architecture](#-architecture) • [Risk Categories](#-60-legal-risk-categories) • [Live Playground](https://ritualdev.in/fineprint/) • [Examples](./examples)
 
 </div>
 
@@ -90,20 +92,19 @@ flowchart TD
 
 ### 1. CLI Quickstart
 
-Download the pre-compiled binary from [Latest Releases](https://github.com/RitualDev-Lab/FinePrintAI/releases/latest) or install via npm:
+Run directly on the included sample agreement with zero setup:
+
+```bash
+git clone https://github.com/RitualDev-Lab/FinePrintAI.git && cd FinePrintAI
+npm run demo
+# Or run directly: node bin/fineprint.js review ./examples/sample_vendor_agreement.md
+```
+
+Or install globally via npm (`@ritualdev-lab/fineprint`):
 
 ```bash
 npm install -g @ritualdev-lab/fineprint
-```
-
-Run an automated audit on any contract or lease:
-
-```bash
 fineprint review ./examples/sample_vendor_agreement.md --output redline.md
-```
-
-Export an executive scorecard:
-```bash
 fineprint score ./examples/sample_vendor_agreement.md --json
 ```
 
@@ -150,6 +151,8 @@ const audit = await auditContractDocument(contract);
 console.log(`Risk Score: ${audit.compositeRiskScore}/100 (Grade: ${audit.grade})`);
 console.log(`Flagged ${audit.allRisks.length} high-risk provisions.`);
 ```
+
+See [examples/audit-contract.ts](./examples/audit-contract.ts) for a complete runnable TypeScript example.
 
 ---
 
