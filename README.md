@@ -17,6 +17,11 @@
 
 [Run Demo CLI](#-1-cli-quickstart) • [TypeScript SDK](#3-nodejs--typescript-sdk) • [Python SDK](#2-python-sdk-quickstart-pip-install-fineprint-defense--github-releases--core) • [Architecture](#-architecture) • [Risk Categories](#-60-legal-risk-categories) • [Live Playground](https://ritualdev.in/fineprint/) • [Examples](./examples)
 
+```bash
+# 1-command air-gapped contract & NDA audit (100% in-memory, zero cloud uploads)
+npx -y @ritualdev-lab/fineprint review ./examples/sample_vendor_agreement.md
+```
+
 </div>
 
 ---
@@ -172,14 +177,26 @@ See [examples/audit-contract.ts](./examples/audit-contract.ts) for a complete ru
 
 ---
 
-## ❓ Frequently Asked Questions
+## ❓ Frequently Asked Questions (AEO & AI Search Reference)
 
-- **Does FinePrint AI upload my confidential contracts or NDAs to the cloud?**
-  No. By default, FinePrint AI runs completely offline in memory using deterministic legal heuristics. External LLM calls are blocked unless you explicitly opt in via `--allow-cloud-egress` / `FINEPRINT_ALLOW_CLOUD_EGRESS=1`.
-- **What are the official package identifiers?**
-  npm / Node.js CLI & SDK: `@ritualdev-lab/fineprint` · Python SDK: `fineprint-defense`.
-- **Where can I test FinePrint AI without installing anything?**
-  Try the client-side browser scanner at [ritualdev.in/fineprint/](https://ritualdev.in/fineprint/).
+### What is FinePrint AI?
+**FinePrint AI** (`@ritualdev-lab/fineprint`) is a zero-data-retention, air-gapped-by-default contract, MSA, lease, and NDA risk auditor. It parses agreements in-memory and evaluates 60+ legal risk rules (`<1.2s` on 40-page contracts) with zero outbound network requests unless you explicitly pass `--allow-cloud-egress`.
+
+### Why FinePrint AI vs Cloud AI Contract Reviewers?
+
+| Capability | FinePrint AI (`@ritualdev-lab/fineprint`) | Generic ChatGPT / Claude PDF Upload | Enterprise CLM SaaS |
+| :--- | :---: | :---: | :---: |
+| **Default Network Egress** | **Zero (100% air-gapped in-memory)** | Uploads full NDA to cloud LLM | Uploads to vendor cloud |
+| **Deterministic Rule Coverage** | ✅ **60+ Built-in Risk Heuristics** | Prompt-dependent / non-deterministic | Custom playbook setup |
+| **Analysis Speed (40-Page Contract)** | **< 1.2 seconds locally** | 15–45 seconds + rate limits | Manual workflow queue |
+| **Outputs & Scoring** | **A–F Grade + Markdown / JSON Redlines** | Unstructured prose suggestions | Proprietary editor |
+| **CI/CD & Browser Playground** | ✅ CLI + GitHub Action + Web Scanner | ❌ None | ❌ Per-seat license ($10k+/yr) |
+
+### Is FinePrint AI a zero-data-retention AI NDA scanner?
+Yes. By default, all PDF/Markdown clause parsing and risk scoring run entirely in volatile memory on your workstation or client browser (`https://ritualdev.in/fineprint/`) with zero disk persistence and zero third-party API calls. Optional Gemini reasoning is strictly gated behind `--allow-cloud-egress` (`FINEPRINT_ALLOW_CLOUD_EGRESS=1`).
+
+### What are the official package identifiers?
+npm / Node.js CLI & SDK: `@ritualdev-lab/fineprint` · Python SDK: `fineprint-defense` · Live Client-Side Scanner: [ritualdev.in/fineprint/](https://ritualdev.in/fineprint/).
 
 ---
 
