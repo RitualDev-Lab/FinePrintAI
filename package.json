@@ -1,0 +1,31 @@
+{
+  "name": "@ritualdev-lab/fineprint",
+  "version": "1.1.0",
+  "description": "Local in-memory contract, NDA, and lease risk scanner CLI & examples — zero data retention by default.",
+  "type": "module",
+  "bin": {
+    "fineprint": "bin/fineprint.js"
+  },
+  "scripts": {
+    "demo": "node bin/fineprint.js review examples/sample_vendor_agreement.md",
+    "test": "node bin/fineprint.js score examples/sample_vendor_agreement.md --json"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RitualDev-Lab/FinePrintAI.git"
+  },
+  "homepage": "https://ritualdev.in/fineprint/",
+  "keywords": [
+    "fineprint",
+    "legal-ai",
+    "contract-analysis",
+    "nda-scanner",
+    "privacy-first",
+    "cli",
+    "typescript"
+  ],
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
