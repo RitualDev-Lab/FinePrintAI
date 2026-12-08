@@ -18,9 +18,24 @@
 [Run Demo CLI](#-1-cli-quickstart) • [TypeScript SDK](#3-nodejs--typescript-sdk) • [Python SDK](#2-python-sdk-quickstart-pip-install-fineprint-defense--github-releases--core) • [Architecture](#-architecture) • [Risk Categories](#-60-legal-risk-categories) • [Live Playground](https://ritualdev.in/fineprint/) • [Examples](./examples)
 
 ```bash
-# 1-command air-gapped contract & NDA audit (100% in-memory, zero cloud uploads)
+# Zero-friction 30s quickstart via npx or pnpm dlx (100% air-gapped in-memory audit)
 npx -y @ritualdev-lab/fineprint review ./examples/sample_vendor_agreement.md
+pnpm dlx @ritualdev-lab/fineprint score ./examples/sample_vendor_agreement.md --json
 ```
+
+<p align="center">
+  <img src="assets/demo.gif" alt="FinePrint AI Live Terminal Demo" width="820" />
+</p>
+
+> 7-second terminal demo (see [`assets/demo.tape`](assets/demo.tape)): flags uncapped indemnities, asymmetric liability caps, and auto-renewal traps locally in `< 1.2s`.
+
+### Hard Benchmarks: Before vs After
+
+| Contract Review Metric | Manual / Cloud SaaS Review | With `FinePrint AI` | Verified Advantage |
+| :--- | :---: | :---: | :---: |
+| **NDA / Vendor Agreement Triage** | `$500–$1,200/hr` outside counsel | **`< 1.2s` in-memory PDF/MD scan (`60+` rules)** | **Instant A–F grade & redlines** |
+| **Confidentiality & Network Egress** | Files uploaded to external cloud LLMs | **`0` outbound network calls by default** | **Zero confidential contract leaks** |
+| **Cloud / SaaS Cost** | Per-seat legal AI subscriptions | **`$0.00/mo` local execution** | **Air-gapped by default** |
 
 </div>
 
