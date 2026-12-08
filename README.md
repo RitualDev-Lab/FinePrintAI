@@ -6,14 +6,14 @@
 [![GitHub Release](https://img.shields.io/github/v/release/RitualDev-Lab/FinePrintAI?color=blue&label=Release&logo=github)](https://github.com/RitualDev-Lab/FinePrintAI/releases/latest)
 [![CLI Tool](https://img.shields.io/badge/CLI-fineprint-black?logo=gnubash)](https://github.com/RitualDev-Lab/FinePrintAI/releases)
 [![Python SDK](https://img.shields.io/badge/Python-3.8+-blue?logo=python)](https://github.com/RitualDev-Lab/FinePrintAI/releases)
-[![NPM Package](https://img.shields.io/badge/NPM-@ritualdev--lab/fineprint-red?logo=npm)](https://github.com/RitualDev-Lab/FinePrintAI/releases)
+[![NPM Package](https://img.shields.io/badge/NPM-@ritualdev--lab/fineprint-red?logo=npm)](https://www.npmjs.com/package/@ritualdev-lab/fineprint)
 [![Sponsor on Dodo Payments](https://img.shields.io/badge/Sponsor-Dodo%20Payments-8b5cf6?style=flat-square&logo=shield&logoColor=white)](https://checkout.dodopayments.com/buy/pdt_0NpjONGugY5QkrFDUaPva)
 [![License](https://img.shields.io/badge/License-Proprietary%20/%20Community-orange)](./LICENSE)
 [![Zero VPS Cost](https://img.shields.io/badge/Cloud_Cost-$0.00/mo-success)](https://ritualdev.in/fineprint/)
 
 **FinePrint AI** is an **air-gapped-by-default** in-memory legal contract auditor and redline synthesizer. By default, every scan executes **100% locally with zero outbound network requests** using an **in-memory PDF AST parser** and **60+ deterministic legal risk rules**. Optional **Google Gemini cloud inference** is strictly disabled unless you explicitly pass `--allow-cloud-egress` (or `FINEPRINT_ALLOW_CLOUD_EGRESS=1`) alongside `GEMINI_API_KEY`.
 
-> **Repository Scope**: This repository provides the public **Node.js CLI** ([`bin/fineprint.js`](./bin/fineprint.js)), **TypeScript & Python examples** ([`examples/audit-contract.ts`](./examples/audit-contract.ts), [`examples/audit_contract.py`](./examples/audit_contract.py)), and reusable **GitHub Action** ([`action.yml`](./action.yml)). The private enterprise edition with 180+ corporate playbook rules and e-signature webhooks is maintained separately in [`FinePrintAI-Core`](#-enterprise-commercial-edition--fineprintai-core).
+> **Repository Scope**: This repository provides the public **Node.js CLI** ([`bin/fineprint.js`](./bin/fineprint.js)), **TypeScript & Python examples** ([`examples/audit-contract.ts`](./examples/audit-contract.ts), [`examples/audit_contract.py`](./examples/audit_contract.py)), and reusable **GitHub Action** ([`action.yml`](./action.yml)). The private enterprise edition with 180+ corporate playbook rules and e-signature webhooks is maintained in canonical publisher `RitualDev-Lab/FinePrintAI-Core` (this showcase repository is marked `"private": true` and does not publish npm/PyPI packages independently).
 
 [Run Demo CLI](#-1-cli-quickstart) • [TypeScript SDK](#3-nodejs--typescript-sdk) • [Python SDK](#2-python-sdk-quickstart-pip-install-fineprint-defense--github-releases--core) • [Architecture](#-architecture) • [Risk Categories](#-60-legal-risk-categories) • [Live Playground](https://ritualdev.in/fineprint/) • [Examples](./examples)
 

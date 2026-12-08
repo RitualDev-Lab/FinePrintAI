@@ -1,5 +1,5 @@
 {
-  "name": "@ritualdev-lab/fineprint",
+  "name": "@ritualdev-lab/fineprint-community-cli",
   "version": "1.1.1",
   "description": "Private in-memory contract, NDA & lease risk scanner CLI with 60+ legal red-flag checks.",
   "type": "module",
@@ -8,7 +8,8 @@
   },
   "scripts": {
     "demo": "node bin/fineprint.js review examples/sample_vendor_agreement.md",
-    "test": "node bin/fineprint.js score examples/sample_vendor_agreement.md --json"
+    "test": "node bin/fineprint.js score examples/sample_vendor_agreement.md --json",
+    "verify:canonical": "node scripts/verify-canonical-ownership.mjs"
   },
   "repository": {
     "type": "git",
@@ -37,5 +38,6 @@
   "license": "SEE LICENSE IN LICENSE",
   "engines": {
     "node": ">=20.0.0"
-  }
+  },
+  "private": true
 }

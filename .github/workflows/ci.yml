@@ -28,6 +28,9 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
 
+      - name: Verify Canonical Ownership Guardrail
+        run: npm run verify:canonical
+
       - name: Run CLI Score Test
         run: npm test
 
