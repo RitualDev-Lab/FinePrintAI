@@ -176,7 +176,7 @@ See [examples/audit-contract.ts](./examples/audit-contract.ts) for a complete ru
 
 ---
 
-## 🏢 Enterprise Features ($50K–$250K ACV Capabilities)
+## ⚡ Features & Enterprise Capabilities
 
 * 📜 **Corporate Legal Playbook Customizer**: Upload company-specific fallback terms and non-negotiables (e.g. Acme Corp mandates New York governing law, $5M cyber insurance, and strikes all customer indemnities). FinePrint scores incoming vendor contracts against your unique corporate playbook.
 * 🗄️ **Bulk Contract Repository Auditing (Legacy Contract Scanner)**: Batch scan thousands of legacy NDAs, MSAs, and commercial leases stored across Google Drive, Dropbox, or AWS S3 to uncover latent liabilities, expiring renewal dates, and uncapped indemnifications in bulk.
@@ -184,7 +184,7 @@ See [examples/audit-contract.ts](./examples/audit-contract.ts) for a complete ru
 
 ---
 
-## 📊 Performance Benchmarks
+## ⚖️ Comparison & Performance Benchmarks
 
 * **Analysis Latency**: < 1.2 seconds on 40-page commercial agreements.
 * **Privacy**: **100% in-memory processing** by default; zero persistent document storage or cloud egress unless `--allow-cloud-egress` is passed explicitly.
