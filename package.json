@@ -1,6 +1,6 @@
 {
   "name": "@ritualdev-lab/fineprint",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Private in-memory contract, NDA & lease risk scanner CLI with 60+ legal red-flag checks.",
   "type": "module",
   "bin": {
