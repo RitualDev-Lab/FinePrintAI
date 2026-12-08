@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 
-const VERSION = "1.1.0";
+const VERSION = "1.1.1";
 
 const BASELINE_SIGNATURES = [
   {
