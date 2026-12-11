@@ -8,7 +8,7 @@
   },
   "scripts": {
     "demo": "node bin/fineprint.js review examples/sample_vendor_agreement.md",
-    "test": "node bin/fineprint.js score examples/sample_vendor_agreement.md --json",
+    "test": "node --test tests/",
     "verify:canonical": "node scripts/verify-canonical-ownership.mjs"
   },
   "repository": {
